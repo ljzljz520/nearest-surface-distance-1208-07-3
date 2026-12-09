@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三维表面距离尺</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  #view { position: fixed; inset: 0; }
+  #hud { position: fixed; left: 16px; top: 16px; min-width: 300px; padding: 14px 16px;
+    background: rgba(10, 16, 32, .82); border: 1px solid #26324f; border-radius: 10px;
+    backdrop-filter: blur(6px); color: #cfe0ff; font-size: 13px; line-height: 1.55;
+    user-select: none; }
+  #hud h1 { font-size: 15px; margin: 0 0 8px; font-weight: 600; color: #eaf2ff;
+    letter-spacing: .04em; }
+  #hud .row { display: flex; justify-content: space-between; gap: 16px; }
+  #hud .k { color: #7d90b8; }
+  #dist { font-size: 26px; font-weight: 700; color: #7ee7c7; letter-spacing: .02em;
+    font-variant-numeric: tabular-nums; }
+  #dist.none { color: #ff8a7a; font-size: 17px; }
+  #ids { max-height: 132px; overflow: auto; color: #ffd479;
+    font-variant-numeric: tabular-nums; word-break: break-all; }
+  #state { color: #7d90b8; }
+  #legend { position: fixed; right: 16px; top: 16px; padding: 10px 14px;
+    background: rgba(10, 16, 32, .82); border: 1px solid #26324f; border-radius: 10px;
+    color: #9fb2d8; font-size: 12px; line-height: 1.7; user-select: none; }
+  #legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+    margin-right: 7px; vertical-align: 1px; }
+  #hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    color: #6c7fa8; font-size: 12px; user-select: none; }
+  #err { position: fixed; inset: auto 16px 60px 16px; color: #ff8a7a; font-size: 13px;
+    white-space: pre-wrap; }
+  .probe { position: fixed; color: #cfe0ff; font-size: 11px; pointer-events: none;
+    text-shadow: 0 0 4px #000; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="hud">
+  <h1>三维表面距离尺</h1>
+  <div class="row"><span class="k">最近表面距离</span><span id="dist">—</span></div>
+  <div class="row"><span class="k">并列实体</span><span id="tiecount">—</span></div>
+  <div id="ids">—</div>
+  <div class="row"><span class="k">游标</span><span id="pos">—</span></div>
+  <div class="row"><span class="k">状态</span><span id="state">初始化…</span></div>
+</div>
+<div id="legend">
+  <div><span class="sw" style="background:#4d8cff"></span>A 薄片</div>
+  <div><span class="sw" style="background:#ff6b9d"></span>B 薄片</div>
+  <div><span class="sw" style="background:#7ee7c7"></span>最近采样点</div>
+</div>
+<div id="hint">在两个薄片间拖动游标（左键拖动）</div>
+<div id="err"></div>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
