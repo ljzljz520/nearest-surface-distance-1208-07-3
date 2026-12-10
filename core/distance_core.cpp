@@ -465,3 +465,4 @@ uint32_t dg_query(const dg_index* idx, double x, double y, double z,
   if (out_dist) *out_dist = best;
   return ties;
 }
+
